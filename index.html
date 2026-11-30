@@ -3,29 +3,793 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BudgetSoftech</title>
+  <title>BudgetSoftech — Websites • Apps • Marketing</title>
+  <meta name="description" content="BudgetSoftech provides complete digital solutions for your business: Websites, Android Apps, E-Commerce, CRM & Billing Apps, Graphic Design, Digital Marketing, and QR Portfolios.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <style>
+    :root {
+      --bg: #070d19;
+      --bg-soft: #0d1628;
+      --card: rgba(16, 27, 48, 0.78);
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --gold: #f59e0b;
+      --gold-soft: #fde047;
+      --radius: 18px;
+      --max: 1140px;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 90% 8%, rgba(34, 197, 94, 0.12), transparent 58%),
+        radial-gradient(700px 440px at 50% 95%, rgba(245, 158, 11, 0.08), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+      z-index: -1;
+      mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 90%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 25, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-frame {
+      width: 54px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e6f2fa;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.16);
+      flex-shrink: 0;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.26);
+      display: block;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.08rem;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav.links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #06101f;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #1c1302;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { border-color: rgba(34, 211, 238, 0.45); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 54px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .dot { color: var(--cyan); }
+
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .metric span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Hero Card */
+    .showcase-card {
+      background: linear-gradient(160deg, rgba(19, 32, 58, 0.94), rgba(10, 18, 34, 0.92));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .showcase-logo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e6f2fa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 18px;
+    }
+
+    .showcase-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.18);
+      display: block;
+    }
+
+    .quick-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--green);
+      color: var(--green);
       display: grid;
       place-items: center;
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 6px 0 0;
+      max-width: 580px;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--text);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.is-hidden { display: none; }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+    }
+
+    .card h3 {
+      margin: 4px 0 0;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tag {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Why Us / Process */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pillar {
+      background: linear-gradient(180deg, rgba(16, 27, 48, 0.85), rgba(11, 19, 36, 0.85));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 24px;
     }
-    main { max-width: 560px; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; }
-    p { color: #94a3b8; font-size: 1.05rem; margin: 0; }
+
+    .pillar .num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+
+    .pillar h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Contact / Demo CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 31, 56, 0.95), rgba(10, 20, 38, 0.95));
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      border-radius: 24px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+    }
+
+    .cta-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .cta-badges span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .demo-form {
+      background: rgba(7, 13, 25, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .demo-form label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .demo-form input,
+    .demo-form select,
+    .demo-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0d1628;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .demo-form textarea { min-height: 76px; resize: vertical; }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      min-height: 20px;
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .cta-box { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .metrics { grid-template-columns: 1fr; }
+      .cta-box { padding: 22px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>BudgetSoftech</h1>
-    <p>Site is live on GitHub Pages.</p>
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="logo-frame"><img src="assets/logo.jpg" alt="BudgetSoftech BS Logo"></div>
+        <div class="brand-text">
+          <strong>BudgetSoftech</strong>
+          <span>Websites • Apps • Marketing</span>
+        </div>
+      </a>
+      <nav class="links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Free Demo</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">Fast Delivery • Affordable Price • Free Demo</div>
+        <h1>WEBSITES <span class="dot">•</span> APPS <span class="dot">•</span> MARKETING</h1>
+        <p class="lead">
+          Complete Digital Solutions for Your Business. From modern websites and Android apps to e-commerce stores, CRM &amp; billing software, branding, and digital ads — built fast at budget-friendly pricing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact">Request Free Demo</a>
+          <a class="btn btn-ghost" href="#services">Explore Services</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>Fast Delivery</strong><span>Quick launch timelines</span></div>
+          <div class="metric"><strong>Affordable</strong><span>Built for every budget</span></div>
+          <div class="metric"><strong>Free Demo</strong><span>Preview before you buy</span></div>
+        </div>
+      </div>
+
+      <aside class="showcase-card" aria-label="BudgetSoftech Overview">
+        <div class="showcase-logo">
+          <img src="assets/logo.jpg" alt="BudgetSoftech Logo">
+        </div>
+        <ul class="quick-list">
+          <li><span class="check-badge">✓</span>Website Designing &amp; Portfolios</li>
+          <li><span class="check-badge">✓</span>Android App Development</li>
+          <li><span class="check-badge">✓</span>E-Commerce Online Stores</li>
+          <li><span class="check-badge">✓</span>CRM, Booking &amp; Billing Apps</li>
+          <li><span class="check-badge">✓</span>Logo, Graphic Design &amp; FB/Insta Ads</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What We Build</div>
+          <h2>Complete Digital Services</h2>
+          <p class="sub">Everything your business needs to launch, automate, and grow online.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter services">
+          <button class="filter-btn active" type="button" data-filter="all">All (7)</button>
+          <button class="filter-btn" type="button" data-filter="web">Websites</button>
+          <button class="filter-btn" type="button" data-filter="apps">Apps &amp; Software</button>
+          <button class="filter-btn" type="button" data-filter="growth">Design &amp; Marketing</button>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <article class="card" data-cat="web">
+          <div class="icon-box">💻</div>
+          <h3>Website Designing</h3>
+          <p>Clean, fast, mobile-responsive business websites and landing pages tailored to convert visitors into customers.</p>
+          <span class="tag">✓ Responsive &amp; SEO Ready</span>
+        </article>
+
+        <article class="card" data-cat="apps">
+          <div class="icon-box">📱</div>
+          <h3>Android App Development</h3>
+          <p>Custom Android mobile applications with smooth UI, reliable performance, and Play Store–ready builds.</p>
+          <span class="tag">✓ Native &amp; Cross-Platform</span>
+        </article>
+
+        <article class="card" data-cat="web apps">
+          <div class="icon-box">🛒</div>
+          <h3>E-Commerce Online Stores</h3>
+          <p>Complete online shops with product catalogs, cart &amp; order workflows, and easy store management.</p>
+          <span class="tag">✓ Sell Online 24/7</span>
+        </article>
+
+        <article class="card" data-cat="apps">
+          <div class="icon-box">📊</div>
+          <h3>CRM, Booking &amp; Billing Apps</h3>
+          <p>Business automation tools for customer management, appointment bookings, invoices, and daily billing.</p>
+          <span class="tag">✓ Custom Business Workflow</span>
+        </article>
+
+        <article class="card" data-cat="growth">
+          <div class="icon-box">✒️</div>
+          <h3>Logo &amp; Graphic Design</h3>
+          <p>Distinctive brand logos, posters, social media creatives, and visual assets that make your brand memorable.</p>
+          <span class="tag">✓ Brand Identity &amp; Creatives</span>
+        </article>
+
+        <article class="card" data-cat="growth">
+          <div class="icon-box">📣</div>
+          <h3>Digital Marketing (FB &amp; Insta Ads)</h3>
+          <p>Targeted Facebook and Instagram ad campaigns built to drive real inquiries, leads, and sales.</p>
+          <span class="tag">✓ Lead Generation Campaigns</span>
+        </article>
+
+        <article class="card" data-cat="web growth">
+          <div class="icon-box">🧾</div>
+          <h3>QR Menus &amp; Portfolios</h3>
+          <p>Instant-scan digital QR menus for restaurants and cafés, plus sleek personal and company portfolio sites.</p>
+          <span class="tag">✓ Scan &amp; Share Anywhere</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Why BudgetSoftech</div>
+          <h2>Built for Speed, Value &amp; Trust</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">01 · FAST DELIVERY</span>
+          <h3>Rapid Turnaround</h3>
+          <p>We move quickly from idea to working product so your business starts getting customers without long waits.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">02 · AFFORDABLE PRICE</span>
+          <h3>Budget-Friendly Plans</h3>
+          <p>Transparent, practical pricing built for startups, local businesses, shops, and growing brands.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">03 · FREE DEMO</span>
+          <h3>Try Before You Commit</h3>
+          <p>See an interactive preview or sample concept for your business before finalizing your project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How It Works</div>
+          <h2>3 Simple Steps to Launch</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">STEP 1</span>
+          <h3>Share Your Requirement</h3>
+          <p>Tell us whether you need a website, Android app, e-commerce store, CRM/billing tool, or ad campaign.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">STEP 2</span>
+          <h3>Get Your Free Demo</h3>
+          <p>We prepare a tailored demo preview so you can review the look, flow, and features firsthand.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">STEP 3</span>
+          <h3>Launch &amp; Grow</h3>
+          <p>Once approved, we finalize, deploy live, and support your growth with design and marketing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <div>
+          <div class="eyebrow">Get Started Today</div>
+          <h2>Ready for Your Free Demo?</h2>
+          <p class="sub">
+            DM or WhatsApp us with the service you need. Prepare your requirement below and copy it in one click to send directly.
+          </p>
+          <div class="cta-badges">
+            <span>✓ Fast Delivery</span>
+            <span>✓ Affordable Price</span>
+            <span>✓ Free Demo</span>
+          </div>
+          <a class="btn btn-gold" href="#demoComposer">DM or WhatsApp for Free Demo</a>
+        </div>
+
+        <form class="demo-form" id="demoComposer">
+          <label>
+            Your Name / Business Name
+            <input id="bizName" type="text" placeholder="e.g. Sri Sai Traders">
+          </label>
+          <label>
+            Service Needed
+            <select id="servicePick">
+              <option>Website Designing</option>
+              <option>Android App Development</option>
+              <option>E-Commerce Online Store</option>
+              <option>CRM, Booking &amp; Billing App</option>
+              <option>Logo &amp; Graphic Design</option>
+              <option>Digital Marketing (FB &amp; Insta Ads)</option>
+              <option>QR Menu &amp; Portfolio</option>
+            </select>
+          </label>
+          <label>
+            Short Details
+            <textarea id="bizNotes" placeholder="Tell us briefly what you want to build..."></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Copy Inquiry Message</button>
+          <p class="form-note" id="copyStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="logo-frame"><img src="assets/logo.jpg" alt="BudgetSoftech"></div>
+        <span><strong>BudgetSoftech</strong> · Websites • Apps • Marketing</span>
+      </div>
+      <span>Fast Delivery • Affordable Price • Free Demo</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#servicesGrid .card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.cat.split(' ').includes(filter);
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    document.getElementById('demoComposer').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('bizName').value.trim() || 'My Business';
+      const service = document.getElementById('servicePick').value;
+      const notes = document.getElementById('bizNotes').value.trim();
+      const msg = `Hi BudgetSoftech! I would like a Free Demo.\nBusiness: ${name}\nService: ${service}${notes ? `\nDetails: ${notes}` : ''}`;
+      const status = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(msg);
+        status.textContent = 'Inquiry message copied! Paste it in DM or WhatsApp.';
+      } catch {
+        status.textContent = msg;
+      }
+    });
+  </script>
 </body>
 </html>
