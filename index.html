@@ -3,23 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070d19">
   <title>BudgetSoftech — Websites • Apps • Marketing</title>
   <meta name="description" content="BudgetSoftech provides complete digital solutions for your business: Websites, Android Apps, E-Commerce, CRM & Billing Apps, Graphic Design, Digital Marketing, and QR Portfolios.">
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #070d19;
       --bg-soft: #0d1628;
+      --header-bg: rgba(7, 13, 25, 0.82);
       --card: rgba(16, 27, 48, 0.78);
+      --card-grad: linear-gradient(160deg, rgba(19, 32, 58, 0.94), rgba(10, 18, 34, 0.92));
+      --pillar-grad: linear-gradient(180deg, rgba(16, 27, 48, 0.85), rgba(11, 19, 36, 0.85));
+      --cta-grad: linear-gradient(135deg, rgba(16, 31, 56, 0.95), rgba(10, 20, 38, 0.95));
+      --form-bg: rgba(7, 13, 25, 0.65);
+      --input-bg: #0d1628;
+      --surface-subtle: rgba(255, 255, 255, 0.03);
+      --surface-subtle-line: rgba(255, 255, 255, 0.05);
+      --btn-ghost-bg: rgba(255, 255, 255, 0.04);
       --line: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
+      --text-soft: #e2e8f0;
       --muted: #94a3b8;
       --cyan: #22d3ee;
+      --cyan-bg: rgba(34, 211, 238, 0.12);
+      --cyan-line: rgba(34, 211, 238, 0.28);
       --green: #22c55e;
+      --green-text: #86efac;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --green-line: rgba(34, 197, 94, 0.3);
       --gold: #f59e0b;
       --gold-soft: #fde047;
+      --pill-bg: rgba(245, 158, 11, 0.12);
+      --pill-line: rgba(253, 224, 71, 0.35);
+      --pill-text: #fde047;
+      --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --grid-line: rgba(34, 211, 238, 0.035);
       --radius: 18px;
       --max: 1140px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f8fc;
+        --bg-soft: #ffffff;
+        --header-bg: rgba(244, 248, 252, 0.86);
+        --card: rgba(255, 255, 255, 0.92);
+        --card-grad: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(240, 247, 255, 0.96));
+        --pillar-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 249, 255, 0.96));
+        --cta-grad: linear-gradient(135deg, #ffffff, #edf6ff);
+        --form-bg: rgba(248, 250, 252, 0.95);
+        --input-bg: #ffffff;
+        --surface-subtle: rgba(15, 23, 42, 0.035);
+        --surface-subtle-line: rgba(15, 23, 42, 0.08);
+        --btn-ghost-bg: rgba(15, 23, 42, 0.04);
+        --line: rgba(15, 23, 42, 0.11);
+        --text: #0f172a;
+        --text-soft: #1e293b;
+        --muted: #475569;
+        --cyan: #0284c7;
+        --cyan-bg: rgba(2, 132, 199, 0.1);
+        --cyan-line: rgba(2, 132, 199, 0.28);
+        --green: #16a34a;
+        --green-text: #15803d;
+        --green-bg: rgba(22, 163, 74, 0.1);
+        --green-line: rgba(22, 163, 74, 0.28);
+        --pill-bg: rgba(245, 158, 11, 0.14);
+        --pill-line: rgba(217, 119, 6, 0.35);
+        --pill-text: #b45309;
+        --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.08);
+        --grid-line: rgba(2, 132, 199, 0.055);
+      }
     }
 
     * { box-sizing: border-box; }
@@ -29,9 +87,9 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(900px 520px at 12% -5%, rgba(34, 211, 238, 0.14), transparent 60%),
-        radial-gradient(760px 460px at 90% 8%, rgba(34, 197, 94, 0.12), transparent 58%),
-        radial-gradient(700px 440px at 50% 95%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(900px 520px at 12% -5%, var(--cyan-bg), transparent 60%),
+        radial-gradient(760px 460px at 90% 8%, var(--green-bg), transparent 58%),
+        radial-gradient(700px 440px at 50% 95%, var(--pill-bg), transparent 60%),
         var(--bg);
       line-height: 1.6;
       overflow-x: hidden;
@@ -41,8 +99,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 46px 46px;
       pointer-events: none;
       z-index: -1;
@@ -62,7 +120,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 13, 25, 0.82);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--line);
     }
 
@@ -146,7 +204,7 @@
     .btn:hover { transform: translateY(-1px); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
       color: #06101f;
       box-shadow: 0 10px 28px rgba(34, 211, 238, 0.25);
     }
@@ -158,12 +216,12 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--btn-ghost-bg);
       border-color: var(--line);
       color: var(--text);
     }
 
-    .btn-ghost:hover { border-color: rgba(34, 211, 238, 0.45); }
+    .btn-ghost:hover { border-color: var(--cyan-line); }
 
     /* Hero */
     .hero {
@@ -180,9 +238,9 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(253, 224, 71, 0.35);
-      color: var(--gold-soft);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-line);
+      color: var(--pill-text);
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -239,11 +297,11 @@
 
     /* Hero Card */
     .showcase-card {
-      background: linear-gradient(160deg, rgba(19, 32, 58, 0.94), rgba(10, 18, 34, 0.92));
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: var(--card-grad);
+      border: 1px solid var(--cyan-line);
       border-radius: 24px;
       padding: 26px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-lg);
     }
 
     .showcase-head {
@@ -265,8 +323,8 @@
       color: var(--cyan);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-line);
     }
 
     .quick-list {
@@ -282,11 +340,11 @@
       align-items: center;
       gap: 10px;
       font-size: 0.93rem;
-      color: #e2e8f0;
+      color: var(--text-soft);
       padding: 8px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--surface-subtle);
+      border: 1px solid var(--surface-subtle-line);
     }
 
     .check-badge {
@@ -345,7 +403,7 @@
     .filter-btn {
       padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--btn-ghost-bg);
       border: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.85rem;
@@ -356,8 +414,8 @@
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: rgba(34, 211, 238, 0.14);
-      border-color: rgba(34, 211, 238, 0.45);
+      background: var(--cyan-bg);
+      border-color: var(--cyan-line);
       color: var(--text);
     }
 
@@ -381,8 +439,8 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      border-color: var(--cyan-line);
+      box-shadow: var(--shadow-card);
     }
 
     .card.is-hidden { display: none; }
@@ -394,8 +452,8 @@
       display: grid;
       place-items: center;
       font-size: 1.25rem;
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-line);
     }
 
     .card h3 {
@@ -425,7 +483,7 @@
     }
 
     .pillar {
-      background: linear-gradient(180deg, rgba(16, 27, 48, 0.85), rgba(11, 19, 36, 0.85));
+      background: var(--pillar-grad);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px;
@@ -435,9 +493,9 @@
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--gold-soft);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(253, 224, 71, 0.28);
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-line);
       border-radius: 999px;
       padding: 3px 10px;
       margin-bottom: 10px;
@@ -448,15 +506,15 @@
 
     /* Contact / Demo CTA */
     .cta-box {
-      background: linear-gradient(135deg, rgba(16, 31, 56, 0.95), rgba(10, 20, 38, 0.95));
-      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: var(--cta-grad);
+      border: 1px solid var(--cyan-line);
       border-radius: 24px;
       padding: 34px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      box-shadow: var(--shadow-lg);
     }
 
     .cta-badges {
@@ -469,15 +527,15 @@
     .cta-badges span {
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #86efac;
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+      color: var(--green-text);
       font-size: 0.82rem;
       font-weight: 600;
     }
 
     .demo-form {
-      background: rgba(7, 13, 25, 0.65);
+      background: var(--form-bg);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 20px;
@@ -499,7 +557,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: #0d1628;
+      background: var(--input-bg);
       color: var(--text);
       font: inherit;
     }
