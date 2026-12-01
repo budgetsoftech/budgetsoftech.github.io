@@ -796,14 +796,14 @@
           <div class="eyebrow">Get Started Today</div>
           <h2>Ready for Your Free Demo?</h2>
           <p class="sub">
-            DM or WhatsApp us with the service you need. Prepare your requirement below and copy it in one click to send directly.
+            DM or WhatsApp us on <strong>+91 91609 97502</strong> with the service you need. Fill in your details to send directly on WhatsApp.
           </p>
           <div class="cta-badges">
             <span>✓ Fast Delivery</span>
             <span>✓ Affordable Price</span>
             <span>✓ Free Demo</span>
           </div>
-          <a class="btn btn-gold" href="#demoComposer">DM or WhatsApp for Free Demo</a>
+          <a class="btn btn-gold" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20would%20like%20a%20Free%20Demo." target="_blank" rel="noopener noreferrer">WhatsApp: +91 91609 97502</a>
         </div>
 
         <form class="demo-form" id="demoComposer">
@@ -827,7 +827,7 @@
             Short Details
             <textarea id="bizNotes" placeholder="Tell us briefly what you want to build..."></textarea>
           </label>
-          <button class="btn btn-primary" type="submit">Copy Inquiry Message</button>
+          <button class="btn btn-primary" type="submit">Send Free Demo Request on WhatsApp</button>
           <p class="form-note" id="copyStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -840,7 +840,7 @@
         <div class="logo-frame"><img src="assets/logo.jpg" alt="BudgetSoftech"></div>
         <span><strong>BudgetSoftech</strong> · Websites • Apps • Marketing</span>
       </div>
-      <span>Fast Delivery • Affordable Price • Free Demo</span>
+      <a href="https://wa.me/919160997502" target="_blank" rel="noopener noreferrer">WhatsApp: +91 91609 97502 · Fast Delivery • Affordable Price • Free Demo</a>
     </div>
   </footer>
 
@@ -859,19 +859,15 @@
       });
     });
 
-    document.getElementById('demoComposer').addEventListener('submit', async e => {
+    document.getElementById('demoComposer').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('bizName').value.trim() || 'My Business';
       const service = document.getElementById('servicePick').value;
       const notes = document.getElementById('bizNotes').value.trim();
       const msg = `Hi BudgetSoftech! I would like a Free Demo.\nBusiness: ${name}\nService: ${service}${notes ? `\nDetails: ${notes}` : ''}`;
-      const status = document.getElementById('copyStatus');
-      try {
-        await navigator.clipboard.writeText(msg);
-        status.textContent = 'Inquiry message copied! Paste it in DM or WhatsApp.';
-      } catch {
-        status.textContent = msg;
-      }
+      const url = `https://wa.me/919160997502?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      document.getElementById('copyStatus').textContent = 'Opening WhatsApp (+91 91609 97502)...';
     });
   </script>
 </body>
