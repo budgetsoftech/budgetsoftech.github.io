@@ -537,7 +537,13 @@
       font-weight: 600;
     }
 
-    .demo-form {
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.28);
+    }
+
+    .wa-panel {
       background: var(--form-bg);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -546,32 +552,39 @@
       gap: 12px;
     }
 
-    .demo-form label {
-      display: grid;
-      gap: 6px;
-      font-size: 0.84rem;
+    .wa-panel strong {
+      font-size: 0.96rem;
+    }
+
+    .wa-panel p {
+      margin: 0;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .demo-form input,
-    .demo-form select,
-    .demo-form textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--input-bg);
-      color: var(--text);
-      font: inherit;
+    .wa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .demo-form textarea { min-height: 76px; resize: vertical; }
-
-    .form-note {
+    .wa-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--text);
       font-size: 0.82rem;
-      color: var(--cyan);
-      min-height: 20px;
-      margin: 0;
+      font-weight: 600;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .wa-chip:hover {
+      background: var(--green-bg);
+      border-color: var(--green-line);
     }
 
     footer {
@@ -646,7 +659,7 @@
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="#contact">Free Demo</a>
+      <a class="btn btn-primary" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20would%20like%20a%20Free%20Demo." target="_blank" rel="noopener noreferrer">Free Demo</a>
     </div>
   </header>
 
@@ -659,7 +672,7 @@
           Complete Digital Solutions for Your Business. From modern websites and Android apps to e-commerce stores, CRM &amp; billing software, branding, and digital ads — built fast at budget-friendly pricing.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#contact">Request Free Demo</a>
+          <a class="btn btn-gold" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20would%20like%20a%20Free%20Demo." target="_blank" rel="noopener noreferrer">Request Free Demo</a>
           <a class="btn btn-ghost" href="#services">Explore Services</a>
         </div>
         <div class="metrics">
@@ -809,42 +822,34 @@
       <div class="cta-box">
         <div>
           <div class="eyebrow">Get Started Today</div>
-          <h2>Ready for Your Free Demo?</h2>
+          <h2>Chat Directly on WhatsApp</h2>
           <p class="sub">
-            DM or WhatsApp us on <strong>+91 91609 97502</strong> with the service you need. Fill in your details to send directly on WhatsApp.
+            No forms, no waiting — tap below to message BudgetSoftech directly on WhatsApp (<strong>+91 91609 97502</strong>) and get your Free Demo.
           </p>
           <div class="cta-badges">
             <span>✓ Fast Delivery</span>
             <span>✓ Affordable Price</span>
             <span>✓ Free Demo</span>
           </div>
-          <a class="btn btn-gold" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20would%20like%20a%20Free%20Demo." target="_blank" rel="noopener noreferrer">WhatsApp: +91 91609 97502</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20would%20like%20a%20Free%20Demo." target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.25.7-1.44 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg>
+            Chat on WhatsApp · +91 91609 97502
+          </a>
         </div>
 
-        <form class="demo-form" id="demoComposer">
-          <label>
-            Your Name / Business Name
-            <input id="bizName" type="text" placeholder="e.g. Sri Sai Traders">
-          </label>
-          <label>
-            Service Needed
-            <select id="servicePick">
-              <option>Website Designing</option>
-              <option>Android App Development</option>
-              <option>E-Commerce Online Store</option>
-              <option>CRM, Booking &amp; Billing App</option>
-              <option>Logo &amp; Graphic Design</option>
-              <option>Digital Marketing (FB &amp; Insta Ads)</option>
-              <option>QR Menu &amp; Portfolio</option>
-            </select>
-          </label>
-          <label>
-            Short Details
-            <textarea id="bizNotes" placeholder="Tell us briefly what you want to build..."></textarea>
-          </label>
-          <button class="btn btn-primary" type="submit">Send Free Demo Request on WhatsApp</button>
-          <p class="form-note" id="copyStatus" role="status" aria-live="polite"></p>
-        </form>
+        <div class="wa-panel">
+          <strong>Quick-Start a WhatsApp Chat</strong>
+          <p>Tap any service below to open WhatsApp immediately with your topic ready:</p>
+          <div class="wa-chips">
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20a%20Website%20Design%20demo." target="_blank" rel="noopener noreferrer">💻 Website Designing</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20an%20Android%20App%20demo." target="_blank" rel="noopener noreferrer">📱 Android App</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20an%20E-Commerce%20Store%20demo." target="_blank" rel="noopener noreferrer">🛒 E-Commerce Store</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20a%20CRM%2C%20Booking%20%26%20Billing%20App%20demo." target="_blank" rel="noopener noreferrer">📊 CRM / Billing App</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20Logo%20%26%20Graphic%20Design." target="_blank" rel="noopener noreferrer">✒️ Logo &amp; Design</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20Digital%20Marketing%20(FB%20%26%20Insta%20Ads)." target="_blank" rel="noopener noreferrer">📣 FB &amp; Insta Ads</a>
+            <a class="wa-chip" href="https://wa.me/919160997502?text=Hi%20BudgetSoftech!%20I%20need%20a%20QR%20Menu%20%2F%20Portfolio%20demo." target="_blank" rel="noopener noreferrer">🧾 QR Menu &amp; Portfolio</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -872,17 +877,6 @@
           card.classList.toggle('is-hidden', !match);
         });
       });
-    });
-
-    document.getElementById('demoComposer').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('bizName').value.trim() || 'My Business';
-      const service = document.getElementById('servicePick').value;
-      const notes = document.getElementById('bizNotes').value.trim();
-      const msg = `Hi BudgetSoftech! I would like a Free Demo.\nBusiness: ${name}\nService: ${service}${notes ? `\nDetails: ${notes}` : ''}`;
-      const url = `https://wa.me/919160997502?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      document.getElementById('copyStatus').textContent = 'Opening WhatsApp (+91 91609 97502)...';
     });
   </script>
 </body>
